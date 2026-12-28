@@ -43,3 +43,39 @@
 .layout.properties-collapsed>.sidebar-toggle{right:12px}
 .dirty-indicator{font-size:12px;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:5px 8px}
 .dirty-indicator[hidden]{display:none}
+
+/* v0.9: SVG sidebar toggle, anchored to the actual grid divider.
+   Using a grid-relative coordinate prevents the icon from drifting with zoom. */
+.layout { position:relative; }
+.layout > .sidebar-toggle {
+  position:absolute;
+  top:50%;
+  right:calc(var(--properties-width) - 18px);
+  transform:translateY(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  padding:0;
+  margin:0;
+  border:1px solid #b9c8da;
+  border-radius:50%;
+  background:#fff;
+  color:#334155;
+  box-shadow:0 2px 9px #14243c25;
+  z-index:60;
+  box-sizing:border-box;
+  line-height:normal;
+  font-size:initial;
+}
+.layout > .sidebar-toggle svg {
+  display:block;
+  width:18px;
+  height:18px;
+  flex:none;
+  transition:transform .18s ease;
+}
+.layout > .sidebar-toggle svg.point-left {transform:rotate(180deg)}
+.layout.properties-collapsed > .sidebar-toggle {right:12px}
+@media(prefers-reduced-motion:reduce){.layout > .sidebar-toggle svg{transition:none}}

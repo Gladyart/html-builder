@@ -448,7 +448,7 @@ function setPropertiesCollapsed(collapsed){
  button.setAttribute('aria-expanded',String(!collapsed));
  button.setAttribute('aria-label',collapsed?'Expand properties panel':'Collapse properties panel');
  button.title=collapsed?'Expand properties panel':'Collapse properties panel';
- $('sidebarArrow').textContent=collapsed?'‹':'›';
+ $('sidebarArrow').classList.toggle('point-left',collapsed);
  panel.setAttribute('aria-hidden',String(collapsed));
  if('inert' in panel)panel.inert=collapsed;
  try{localStorage.setItem(sidebarPreferenceKey,String(collapsed));}catch(_e){}

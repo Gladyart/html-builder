@@ -1,6 +1,6 @@
 {
   "name": "html-builder",
-  "version": "0.7.0",
+  "version": "0.9.0",
   "private": true,
   "description": "General-purpose visual HTML layout builder",
   "main": "main.js",
