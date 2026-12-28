@@ -16,3 +16,30 @@
 .preview-wrap{overflow:auto;position:relative}.preview-wrap #preview-stage{width:100%;height:100%;transform-origin:top left;min-width:0}#preview-stage iframe{display:block}
 .selection-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 14px}.selection-tools button{font-size:12px}
 .property-section{border:1px solid #dbe3ed;border-radius:8px;overflow:hidden;background:#fff}.property-section>summary{cursor:pointer;padding:10px 12px;background:#f5f8fc;font-weight:700;color:#334155;user-select:none}.property-section[open]>summary{border-bottom:1px solid #dbe3ed}.property-section-content{display:grid;gap:10px;padding:12px}
+
+/* v0.6: entire properties sidebar toggle */
+.layout{--properties-width:280px;grid-template-columns:270px minmax(0,1fr) var(--properties-width);transition:grid-template-columns .18s ease}
+.layout.properties-collapsed{--properties-width:0px}
+.layout main{position:relative;min-width:0}
+.layout .right{min-width:0;overflow-x:hidden;transition:padding .18s ease,opacity .12s ease}
+.layout.properties-collapsed .right{padding:0;border-left:0;opacity:0;visibility:hidden;pointer-events:none}
+.sidebar-toggle{position:absolute;z-index:30;right:-17px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #b9c8da;box-shadow:0 2px 9px #14243c25;font-size:25px;line-height:1;color:#334155}
+.sidebar-toggle:hover{background:#eff6ff;border-color:#175cd3}
+.sidebar-toggle:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.layout.properties-collapsed .sidebar-toggle{right:10px}
+@media(max-width:1200px){.layout{--properties-width:240px;grid-template-columns:225px minmax(0,1fr) var(--properties-width)}}
+@media(prefers-reduced-motion:reduce){.layout,.layout .right{transition:none}}
+
+/* v0.7 in-place text editor */
+.editing-toolbar{display:flex;align-items:center;gap:6px;padding:7px 16px;background:#ecfdf5;border-bottom:1px solid #86efac;flex-wrap:wrap}
+.editing-toolbar[hidden]{display:none}
+.editing-toolbar strong{font-size:12px;margin-right:8px;color:#166534}
+.editing-toolbar button{padding:4px 9px;font-size:12px}
+#finishEdit{background:#166534;color:white;border-color:#166534}
+
+/* v0.8: toggle anchored to the panel boundary, not the preview content */
+.layout{position:relative}
+.layout>.sidebar-toggle{position:absolute;right:calc(var(--properties-width) - 17px);top:50%;transform:translateY(-50%);z-index:40;width:34px;height:34px;flex-shrink:0}
+.layout.properties-collapsed>.sidebar-toggle{right:12px}
+.dirty-indicator{font-size:12px;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:5px 8px}
+.dirty-indicator[hidden]{display:none}
