@@ -81,3 +81,19 @@
 @media(prefers-reduced-motion:reduce){.layout > .sidebar-toggle svg{transition:none}}
 
 .root-tools{padding:10px;margin:8px 0;border:1px solid var(--line,#d0d7e2);border-radius:8px;display:grid;gap:6px}.root-tools small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.root-buttons{display:flex;gap:6px}.root-buttons button{flex:1;font-size:11px;padding:6px 4px}
+
+/* v1.1: contextual structure actions for selected element */
+.structure-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:9px 0 12px;border-bottom:1px solid #e2e8f0}
+.structure-actions button{font-size:12px;min-width:0}
+
+/* Preview selection actions: overlay belongs to the application, not exported HTML. */
+.element-actions{position:absolute;z-index:50;display:flex;flex-direction:column;gap:3px;padding:4px;background:#fff;border:1px solid #cbd5e1;border-radius:9px;box-shadow:0 4px 15px #0f172a33;pointer-events:auto}
+.element-actions[hidden]{display:none}
+.element-actions button{display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;font-size:20px;line-height:1;border:0;border-radius:5px;background:#f1f5f9}
+.element-actions button:hover{background:#dbeafe}
+.element-actions button:disabled{opacity:.3}
+.element-actions [data-action="delete"]{color:#b42318}
+.link-dialog{width:min(420px,90vw);height:auto;padding:22px}
+.link-dialog form{display:grid;gap:12px}
+.link-dialog label{display:grid;gap:5px;font-weight:600;font-size:12px}
+.link-dialog input{padding:9px;border:1px solid #cbd5e1;border-radius:6px;width:100%}
