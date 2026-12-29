@@ -79,3 +79,5 @@
 .layout > .sidebar-toggle svg.point-left {transform:rotate(180deg)}
 .layout.properties-collapsed > .sidebar-toggle {right:12px}
 @media(prefers-reduced-motion:reduce){.layout > .sidebar-toggle svg{transition:none}}
+
+.root-tools{padding:10px;margin:8px 0;border:1px solid var(--line,#d0d7e2);border-radius:8px;display:grid;gap:6px}.root-tools small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.root-buttons{display:flex;gap:6px}.root-buttons button{flex:1;font-size:11px;padding:6px 4px}
